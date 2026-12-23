@@ -25,7 +25,7 @@ The status line reports THIS session. NOW.md is the NEXT session's handoff.
   1. `git push -u origin HEAD`, then `gh pr create --base <default branch> --title "<NOW item>" --body-file <file>` where the body is:
      **What changed** (2 lines, plain English) · **Tests** (n/n) · **Outside the NOW item** (none, or what and why) · **Preview** (link, if the repo gets preview deploys).
   2. `bash $C/canon_review.sh <pr#> <you>` — a different agent comments SAFE TO MERGE / DON'T MERGE on the PR and sets the `canon/review` check GitHub requires before merging.
-  3. SAFE TO MERGE → merge per MERGING. DON'T MERGE → fix on the same branch, push, re-run step 2 (twice DON'T MERGE → Stuck).
+  3. SAFE TO MERGE → merge per MERGING. DON'T MERGE → find the root cause, fix it on the same branch, push, re-run step 2; loop until SAFE (no round limit, never an override or a weakened test). Stuck only if just Riles can unblock it (decision, spend, no reviewer).
   4. `NOWF=$(mktemp)`; write the new NOW.md there: STATE gains "<date> PR #n merged: <item>" (or "open" if not merged), NOW = top item of NEXT
      (removed from NEXT), BLOCKED `none` — or `BLOCKED · <next item> · needs PR #n merged · NEED YOU: <action>` if it depends on an unmerged PR.
      `python3 $C/canon_state.py release --agent <session id> --now-file "$NOWF"` (exit 5 = fix the file and rerun).
